@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="I AM TAW™ — Web3 Story Architect. Conversion copywriter, whitepaper writer, and front-end developer building brands that convert.">
+<meta name="keywords" content="Web3 copywriter, whitepaper writer, brand strategist, front-end developer, conversion copywriting, Web3 marketing">
+<meta property="og:title" content="I AM TAW™ — Web3 Story Architect">
+<meta property="og:description" content="I build Web3 brands that convert. In words. In code. In story.">
+<meta property="og:type" content="website">
+<title>I AM TAW™ — Web3 Story Architect</title>
+
+<!-- Google Analytics (replace G-XXXXXXXXXX with your Measurement ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+
+  // Custom event tracking helpers
+  function trackEvent(action, category, label) {
+    gtag('event', action, { event_category: category, event_label: label });
+  }
+</script>
+
+<!-- Google AdSense (replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black:      #080808;
+  --deep:       #0d0d0d;
+  --surface:    #111111;
+  --surface2:   #161616;
+  --amber:      #C8873A;
+  --amber-dim:  rgba(200,135,58,0.15);
+  --amber-glow: rgba(200,135,58,0.08);
+  --off-white:  #F0EBE3;
+  --muted:      #6b6460;
+  --muted2:     #9a928c;
+  --border:     rgba(200,135,58,0.18);
+  --border-sub: rgba(255,255,255,0.05);
+  --red:        #8B2020;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Syne', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--off-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open { overflow: hidden; }
+
+/* Noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+============================================================ */
+.cursor-dot {
+  position: fixed;
+  width: 7px; height: 7px;
+  background: var(--amber);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(200,135,58,0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s, width 0.25s, height 0.25s, border-color 0.25s;
+}
+.cursor-dot.hover { width: 12px; height: 12px; }
+.cursor-ring.hover { width: 56px; height: 56px; border-color: var(--amber); }
+
+/* ============================================================
+   NAV
+============================================================ */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 800;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 56px;
+  transition: all 0.4s ease;
+}
+#nav.scrolled {
+  background: rgba(8,8,8,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 56px;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none; color: var(--off-white);
+  display: flex; align-items: center; gap: 2px;
+}
+.nav-logo sup { color: var(--amber); font-size: 12px; vertical-align: super; }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; right: 100%;
+  height: 1px; background: var(--amber);
+  transition: right 0.3s ease;
+}
+.nav-links a:hover { color: var(--off-white); }
+.nav-links a:hover::after { right: 0; }
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--amber); text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 11px 22px;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.nav-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--amber); transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+.nav-cta:hover { color: var(--black); }
+.nav-cta:hover::before { transform: translateX(0); }
+
+/* Mobile hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 26px; height: 1.5px;
+  background: var(--off-white);
+  transition: all 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 700;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 40px;
+  opacity: 0; visibility: hidden;
+  transition: all 0.4s ease;
+}
+.mobile-menu.open { opacity: 1; visibility: visible; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 48px; font-weight: 300; font-style: italic;
+  color: var(--off-white); text-decoration: none;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--amber); }
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 55% 45%;
+  position: relative; overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 140px 64px 100px 56px;
+  position: relative; z-index: 2;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--amber); border: 1px solid var(--border);
+  padding: 7px 15px; width: fit-content;
+  margin-bottom: 44px;
+  animation: fadeUp 0.9s ease both;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--amber); border-radius: 50%;
+  animation: blink 2s infinite;
+}
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(58px, 7vw, 100px);
+  font-weight: 300; line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+.hero-h1 em { font-style: italic; color: var(--amber); }
+.hero-h1 .fw7 { font-weight: 700; display: block; }
+.hero-sub {
+  font-size: 16px; line-height: 1.75; color: var(--muted2);
+  max-width: 430px; margin: 28px 0 44px;
+  animation: fadeUp 0.9s 0.2s ease both;
+}
+.hero-sub strong { color: var(--off-white); font-weight: 600; }
+
+/* Terminal */
+.terminal-box {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 3px; padding: 20px 22px;
+  max-width: 430px; margin-bottom: 44px;
+  position: relative; overflow: hidden;
+  animation: fadeUp 0.9s 0.3s ease both;
+}
+.terminal-box::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber) 50%, transparent);
+  opacity: 0.5;
+}
+.t-header {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 14px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-sub);
+}
+.t-dot { width: 10px; height: 10px; border-radius: 50%; }
+.t-dot:nth-child(1) { background: #FF5F57; }
+.t-dot:nth-child(2) { background: #FFBD2E; }
+.t-dot:nth-child(3) { background: #28CA41; }
+.t-title {
+  font-family: var(--font-mono); font-size: 9.5px;
+  color: var(--muted); letter-spacing: 0.1em;
+  margin-left: auto;
+}
+.t-line {
+  font-family: var(--font-mono); font-size: 13px;
+  color: var(--off-white); line-height: 1.6;
+}
+.t-prompt { color: var(--amber); margin-right: 8px; }
+#typing-out { color: var(--off-white); }
+.t-cursor {
+  display: inline-block; width: 8px; height: 14px;
+  background: var(--amber); margin-left: 2px;
+  vertical-align: middle; animation: blink 1s step-end infinite;
+}
+
+/* CTA Row */
+.hero-ctas {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  animation: fadeUp 0.9s 0.4s ease both;
+}
+
+/* Buttons */
+.btn-primary {
+  font-family: var(--font-sans); font-size: 12.5px;
+  font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--amber); color: var(--black);
+  padding: 15px 32px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0.18);
+  transform: translateX(-100%); transition: transform 0.35s ease;
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 32px rgba(200,135,58,0.3); }
+.btn-primary .arr { transition: transform 0.3s; font-size: 17px; }
+.btn-primary:hover .arr { transform: translateX(5px); }
+
+.btn-ghost {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted2); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.3s, border-color 0.3s;
+}
+.btn-ghost:hover { color: var(--off-white); border-color: var(--border); }
+
+/* Hero Right */
+.hero-right {
+  position: relative; overflow: hidden;
+  animation: fadeIn 1.2s 0.3s ease both;
+}
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,135,58,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,135,58,0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: gridScroll 25s linear infinite;
+}
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 0 56px; }
+}
+.hero-glow {
+  position: absolute; width: 550px; height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,135,58,0.14) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  animation: glowPulse 5s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.08); }
+}
+.id-mark {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+}
+.id-letter {
+  font-family: var(--font-display);
+  font-size: 200px; font-weight: 700; font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200,135,58,0.2);
+  user-select: none; letter-spacing: -12px;
+  line-height: 1;
+}
+.ring {
+  position: absolute; top: 50%; left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(200,135,58,0.12);
+  transform: translate(-50%, -50%);
+}
+.r1 { width: 260px; height: 260px; animation: spin 35s linear infinite; }
+.r2 { width: 370px; height: 370px; border-style: dashed; animation: spin 55s linear infinite reverse; }
+.r3 { width: 480px; height: 480px; opacity: 0.5; animation: spin 70s linear infinite; }
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Floating stat cards */
+.f-card {
+  position: absolute;
+  background: rgba(13,13,13,0.92);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  padding: 14px 22px;
+  animation: floatY 7s ease-in-out infinite;
+}
+.f-card:nth-child(1) { top: 22%; right: 6%; animation-delay: 0s; }
+.f-card:nth-child(2) { bottom: 26%; right: 12%; animation-delay: 2.5s; }
+.f-card:nth-child(3) { top: 55%; left: 3%; animation-delay: 5s; }
+@keyframes floatY {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+.f-lbl { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.f-val { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--amber); line-height: 1; }
+.f-desc { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* Hero divider line */
+#hero::after {
+  content: ''; position: absolute; left: 55%; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 25%, var(--border) 75%, transparent);
+  z-index: 1;
+}
+
+/* ============================================================
+   PROOF BAR
+============================================================ */
+.proof-bar {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--amber-glow);
+  overflow: hidden; position: relative;
+}
+.proof-track {
+  display: flex; align-items: center; gap: 0;
+  animation: marquee 22s linear infinite;
+  white-space: nowrap; width: max-content;
+}
+.proof-track:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.p-item {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-mono); font-size: 10.5px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); padding: 18px 40px;
+}
+.p-item strong { font-family: var(--font-display); font-size: 16px; font-style: italic; color: var(--amber); letter-spacing: 0; text-transform: none; }
+.p-sep { width: 1px; height: 22px; background: var(--border); flex-shrink: 0; margin: 0 10px; }
+
+/* ============================================================
+   SECTION SHARED STYLES
+============================================================ */
+.section-label {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--amber);
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 36px;
+}
+.section-label::before {
+  content: ''; display: inline-block;
+  width: 36px; height: 1px; background: var(--amber);
+}
+
+.section-headline {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.section-headline em { font-style: italic; color: var(--amber); }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.reveal.in  { opacity: 1; transform: translateY(0); }
+.reveal-l { opacity: 0; transform: translateX(-30px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.reveal-l.in { opacity: 1; transform: translateX(0); }
+.reveal-r { opacity: 0; transform: translateX(30px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.reveal-r.in { opacity: 1; transform: translateX(0); }
+
+/* Container */
+.container { max-width: 1220px; margin: 0 auto; padding: 0 48px; }
+
+/* ============================================================
+   ADSENSE UNIT (inline)
+============================================================ */
+.ad-unit {
+  display: flex; justify-content: center; align-items: center;
+  padding: 20px 0; background: transparent;
+}
+.ad-unit ins { display: block; }
+
+/* ============================================================
+   PROBLEM SECTION
+============================================================ */
+#problem {
+  padding: 130px 0 100px;
+  position: relative;
+}
+.problem-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: center;
+}
+.problem-body {
+  font-size: 16px; line-height: 1.85; color: var(--muted2);
+}
+.problem-body p { margin-bottom: 18px; }
+.problem-body strong { color: var(--off-white); font-weight: 600; }
+
+/* Before/After */
+.ba-wrap {
+  border: 1px solid var(--border); overflow: hidden;
+}
+.ba-top {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  border-bottom: 1px solid var(--border);
+}
+.ba-cell { padding: 26px 24px; }
+.ba-cell.bad  { background: rgba(139,32,32,0.07); }
+.ba-cell.good { background: rgba(200,135,58,0.06); }
+.ba-arrow-col {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 12px; color: var(--amber); font-size: 18px;
+  border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+}
+.ba-tag {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.ba-cell.bad  .ba-tag { color: var(--red); }
+.ba-cell.good .ba-tag { color: var(--amber); }
+.ba-text {
+  font-family: var(--font-mono); font-size: 12px;
+  line-height: 1.75; color: var(--muted);
+}
+.ba-cell.good .ba-text { color: var(--off-white); }
+.ba-bottom {
+  padding: 16px 24px;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); text-align: center;
+}
+.ba-bottom span { color: var(--amber); }
+
+/* ============================================================
+   SERVICES / STACK
+============================================================ */
+#services { padding: 100px 0; }
+
+.services-intro {
+  text-align: center; max-width: 600px;
+  margin: 0 auto 80px;
+}
+.services-intro .section-label { justify-content: center; }
+
+.stack-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  gap: 0;
+}
+.stack-item {
+  padding: 40px 30px;
+  border-right: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  transition: background 0.35s;
+  cursor: default;
+}
+.stack-item:last-child { border-right: none; }
+.stack-item::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--amber);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.45s ease;
+}
+.stack-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--amber-glow);
+  opacity: 0; transition: opacity 0.35s;
+}
+.stack-item:hover::before { transform: scaleX(1); }
+.stack-item:hover::after  { opacity: 1; }
+.stack-item:hover { background: rgba(200,135,58,0.03); }
+.s-num { font-family: var(--font-mono); font-size: 10px; color: var(--amber); letter-spacing: 0.18em; margin-bottom: 22px; opacity: 0.7; }
+.s-title { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin-bottom: 14px; }
+.s-desc { font-size: 13px; color: var(--muted2); line-height: 1.72; }
+.s-tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px; }
+.s-tag {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--border-sub);
+  padding: 4px 9px; transition: border-color 0.3s, color 0.3s;
+}
+.stack-item:hover .s-tag { border-color: var(--border); color: var(--muted2); }
+
+/* ============================================================
+   PORTFOLIO / WORK
+============================================================ */
+#work { padding: 100px 0; }
+
+.work-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 64px;
+}
+.work-header .section-headline { max-width: 500px; }
+
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+.work-card {
+  background: var(--surface);
+  padding: 48px 40px;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+  transition: background 0.35s;
+}
+.work-card:hover { background: var(--surface2); }
+.work-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--amber-glow), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.work-card:hover::before { opacity: 1; }
+.work-card.featured {
+  grid-column: span 2;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.wc-type {
+  font-family: var(--font-mono); font-size: 9.5px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.wc-type::before { content: ''; width: 24px; height: 1px; background: var(--amber); }
+.wc-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 600; line-height: 1.1;
+  margin-bottom: 18px; letter-spacing: -0.02em;
+}
+.wc-desc { font-size: 14px; color: var(--muted2); line-height: 1.75; margin-bottom: 28px; }
+.wc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.wc-tag {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--border-sub);
+  padding: 5px 10px;
+}
+.wc-link {
+  font-family: var(--font-mono); font-size: 10.5px;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--amber); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color 0.3s;
+}
+.wc-link:hover { border-color: var(--amber); }
+
+/* Work visual placeholder */
+.wc-visual {
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--surface2) 0%, rgba(200,135,58,0.05) 100%);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.wc-visual-inner {
+  font-family: var(--font-display);
+  font-size: 72px; font-weight: 700; font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200,135,58,0.15);
+  user-select: none;
+}
+.wc-visual::before {
+  content: ''; position: absolute;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,135,58,0.1), transparent);
+  top: 20%; right: -50px;
+}
+
+/* ============================================================
+   BRAND AUDIT TOOL (Live Interactive Demo)
+============================================================ */
+#audit { padding: 100px 0; background: var(--deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.audit-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: start;
+}
+.audit-intro .section-headline { margin-bottom: 20px; }
+.audit-intro p { font-size: 15px; color: var(--muted2); line-height: 1.8; margin-bottom: 32px; }
+
+/* Audit Form */
+.audit-form { margin-top: 8px; }
+.audit-field { margin-bottom: 20px; }
+.audit-field label {
+  display: block; font-family: var(--font-mono);
+  font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.audit-field input {
+  width: 100%; background: var(--surface);
+  border: 1px solid var(--border-sub); border-radius: 2px;
+  padding: 13px 16px; color: var(--off-white);
+  font-family: var(--font-mono); font-size: 13px;
+  outline: none; transition: border-color 0.3s;
+}
+.audit-field input:focus { border-color: var(--amber); }
+.audit-field input::placeholder { color: var(--muted); }
+.audit-submit { width: 100%; }
+
+/* Audit Results */
+.audit-results {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 36px 32px;
+  min-height: 340px;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.audit-placeholder {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px; text-align: center;
+}
+.audit-placeholder-icon {
+  font-size: 40px; opacity: 0.3;
+}
+.audit-placeholder p {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+}
+.audit-score-header {
+  display: none; margin-bottom: 28px;
+}
+.audit-score-header .score-brand {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 6px;
+}
+.audit-score-header .score-name {
+  font-family: var(--font-display); font-size: 24px; font-weight: 600;
+}
+.audit-score-header .score-overall {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 10px;
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--muted);
+}
+.score-badge {
+  background: var(--amber); color: var(--black);
+  font-weight: 700; padding: 3px 10px;
+  font-size: 13px;
+}
+.audit-bars { display: none; flex-direction: column; gap: 18px; }
+.audit-bar-item {}
+.audit-bar-label {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.audit-bar-label span:first-child { color: var(--muted2); }
+.audit-bar-label span:last-child  { color: var(--amber); }
+.audit-bar-track {
+  height: 4px; background: var(--border-sub); position: relative; overflow: hidden;
+}
+.audit-bar-fill {
+  height: 100%; background: var(--amber);
+  width: 0%; transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+}
+.audit-bar-fill::after {
+  content: ''; position: absolute; right: 0; top: -3px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--amber); transform: translateX(50%);
+}
+.audit-verdict {
+  display: none; margin-top: 28px;
+  padding: 16px 18px;
+  background: var(--amber-glow);
+  border: 1px solid var(--border);
+}
+.audit-verdict p {
+  font-size: 13px; color: var(--muted2); line-height: 1.7;
+}
+.audit-verdict strong { color: var(--off-white); }
+.audit-cta-link {
+  display: none; margin-top: 20px;
+  font-family: var(--font-mono); font-size: 10.5px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--amber); text-decoration: none;
+  display: none; align-items: center; gap: 8px;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px; transition: border-color 0.3s;
+  width: fit-content;
+}
+.audit-cta-link:hover { border-color: var(--amber); }
+
+/* Loading bar */
+.audit-loading { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.audit-loading p { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.loading-bar { width: 200px; height: 2px; background: var(--border-sub); overflow: hidden; }
+.loading-bar-fill { height: 100%; background: var(--amber); animation: loadBar 1.5s ease-in-out infinite; }
+@keyframes loadBar { 0%{width:0;margin-left:0} 50%{width:70%;margin-left:15%} 100%{width:0;margin-left:100%} }
+
+/* ============================================================
+   CASE STUDIES
+============================================================ */
+#casestudies { padding: 100px 0; }
+
+.cs-grid { display: flex; flex-direction: column; gap: 2px; margin-top: 64px; }
+
+.cs-item {
+  background: var(--surface);
+  border: 1px solid var(--border-sub);
+  cursor: pointer;
+  transition: border-color 0.3s;
+  overflow: hidden;
+}
+.cs-item:hover { border-color: var(--border); }
+.cs-header {
+  display: grid; grid-template-columns: 60px 1fr auto;
+  align-items: center; gap: 28px;
+  padding: 28px 36px;
+}
+.cs-num { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(200,135,58,0.3); }
+.cs-meta {}
+.cs-category { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+.cs-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.cs-toggle { font-size: 20px; color: var(--muted); transition: transform 0.3s, color 0.3s; }
+.cs-item.open .cs-toggle { transform: rotate(45deg); color: var(--amber); }
+.cs-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.6s ease;
+  border-top: 0px solid var(--border);
+}
+.cs-item.open .cs-body {
+  max-height: 600px;
+  border-top-width: 1px;
+}
+.cs-content {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  padding: 36px;
+  gap: 36px;
+}
+.cs-col-title { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.cs-col-text { font-size: 14px; color: var(--muted2); line-height: 1.75; }
+.cs-col-text strong { color: var(--off-white); display: block; margin-bottom: 8px; font-weight: 600; }
+
+/* ============================================================
+   ABOUT / STORY
+============================================================ */
+#about { padding: 100px 0; background: var(--deep); border-top: 1px solid var(--border); }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+.about-left {}
+.about-story {
+  font-family: var(--font-sans); font-size: 16px;
+  line-height: 1.85; color: var(--muted2);
+}
+.about-story p { margin-bottom: 20px; }
+.about-story strong { color: var(--off-white); font-weight: 600; }
+.about-story em { font-style: italic; color: var(--amber); }
+
+.about-right {}
+.about-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 32px; }
+.about-stat {
+  background: var(--surface);
+  padding: 28px 24px;
+}
+.about-stat-val { font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--amber); line-height: 1; }
+.about-stat-lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+.skill-bars { margin-top: 36px; }
+.skill-bar { margin-bottom: 18px; }
+.skill-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.skill-bar-name { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); }
+.skill-bar-pct  { font-family: var(--font-mono); font-size: 10.5px; color: var(--amber); }
+.skill-bar-track { height: 2px; background: var(--border-sub); }
+.skill-bar-fill  { height: 100%; background: var(--amber); width: 0; transition: width 1.4s ease; }
+
+.about-socials { display: flex; gap: 16px; margin-top: 32px; }
+.social-link {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  border: 1px solid var(--border-sub);
+  padding: 10px 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s;
+}
+.social-link:hover { color: var(--amber); border-color: var(--border); }
+
+/* ============================================================
+   THREADS / WRITING
+============================================================ */
+#writing { padding: 100px 0; }
+
+.threads-header { text-align: center; max-width: 560px; margin: 0 auto 64px; }
+.threads-header .section-label { justify-content: center; }
+
+.threads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+.thread-card { background: var(--surface); padding: 36px 30px; transition: background 0.3s; position: relative; }
+.thread-card:hover { background: var(--surface2); }
+.thread-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: var(--amber);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 0.4s ease;
+}
+.thread-card:hover::before { transform: scaleY(1); }
+.thread-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.thread-type { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
+.thread-win { background: var(--amber); color: var(--black); font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; font-weight: 600; }
+.thread-title { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 14px; }
+.thread-excerpt { font-size: 13px; color: var(--muted2); line-height: 1.7; margin-bottom: 24px; }
+.thread-link {
+  font-family: var(--font-mono); font-size: 9.5px;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--amber); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid transparent; padding-bottom: 2px;
+  transition: border-color 0.3s;
+}
+.thread-link:hover { border-color: var(--amber); }
+
+/* ============================================================
+   TRUST / TESTIMONIALS
+============================================================ */
+#trust { padding: 100px 0; background: var(--deep); border-top: 1px solid var(--border); }
+
+.trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 64px; }
+.trust-card { background: var(--surface); padding: 36px 30px; }
+.trust-quote { font-family: var(--font-display); font-size: 15px; font-style: italic; line-height: 1.8; color: var(--muted2); margin-bottom: 24px; position: relative; padding-left: 20px; }
+.trust-quote::before { content: '"'; position: absolute; left: 0; top: -4px; font-size: 40px; color: var(--amber); opacity: 0.4; line-height: 1; font-style: normal; }
+.trust-author-name { font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--off-white); margin-bottom: 4px; }
+.trust-author-role { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* Trust badges */
+.trust-badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2px; }
+.trust-badge {
+  background: var(--surface);
+  padding: 26px 24px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; gap: 10px;
+}
+.trust-badge-icon { font-size: 28px; }
+.trust-badge-text { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* ============================================================
+   CONTACT / CTA
+============================================================ */
+#contact { padding: 130px 0 100px; }
+
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start;
+}
+.contact-headline { font-family: var(--font-display); font-size: clamp(40px, 5vw, 70px); font-weight: 300; line-height: 1.0; letter-spacing: -0.025em; margin-bottom: 20px; }
+.contact-headline em { font-style: italic; color: var(--amber); }
+.contact-sub { font-size: 15px; color: var(--muted2); line-height: 1.8; margin-bottom: 40px; }
+.contact-options { display: flex; flex-direction: column; gap: 14px; }
+.contact-option {
+  display: flex; align-items: center; gap: 16px;
+  text-decoration: none; color: var(--off-white);
+  border: 1px solid var(--border-sub);
+  padding: 18px 22px;
+  transition: all 0.3s; background: var(--surface);
+}
+.contact-option:hover { border-color: var(--border); background: var(--surface2); }
+.contact-option-icon { font-size: 20px; width: 36px; text-align: center; }
+.contact-option-info {}
+.contact-option-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.contact-option-val { font-size: 14px; font-weight: 600; }
+.contact-option-arr { margin-left: auto; color: var(--amber); font-size: 18px; }
+
+/* Contact form */
+.contact-form-wrap {}
+.cf-row { margin-bottom: 18px; }
+.cf-row label { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.cf-row input, .cf-row textarea, .cf-row select {
+  width: 100%; background: var(--surface); border: 1px solid var(--border-sub);
+  padding: 13px 16px; color: var(--off-white);
+  font-family: var(--font-sans); font-size: 14px;
+  outline: none; transition: border-color 0.3s; border-radius: 2px;
+  appearance: none;
+}
+.cf-row textarea { resize: vertical; min-height: 120px; }
+.cf-row input:focus, .cf-row textarea:focus, .cf-row select:focus { border-color: var(--amber); }
+.cf-row input::placeholder, .cf-row textarea::placeholder { color: var(--muted); }
+.cf-row select { cursor: pointer; }
+.cf-row select option { background: var(--surface); }
+.cf-submit { width: 100%; margin-top: 8px; padding: 18px; font-size: 13px; }
+.form-success {
+  display: none; padding: 16px 18px;
+  background: rgba(200,135,58,0.1); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--amber); margin-top: 12px;
+  text-align: center;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 48px 56px 36px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: start; gap: 60px; margin-bottom: 40px;
+}
+.footer-logo-block {}
+.footer-logo { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.footer-logo span { color: var(--amber); }
+.footer-tagline { font-size: 13px; color: var(--muted); max-width: 260px; line-height: 1.6; }
+.footer-links-block { display: flex; flex-direction: column; gap: 12px; }
+.footer-links-title { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.footer-link { font-size: 13px; color: var(--muted2); text-decoration: none; transition: color 0.3s; }
+.footer-link:hover { color: var(--amber); }
+.footer-social-block { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.footer-social-link {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  transition: color 0.3s;
+}
+.footer-social-link:hover { color: var(--amber); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; border-top: 1px solid var(--border-sub); }
+.footer-copy { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--muted); }
+.footer-legal { display: flex; gap: 24px; }
+.footer-legal a { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--muted2); }
+
+/* ============================================================
+   SCROLL TO TOP
+============================================================ */
+#scrolltop {
+  position: fixed; bottom: 36px; right: 36px;
+  width: 44px; height: 44px;
+  background: var(--amber); color: var(--black);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; z-index: 500;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+#scrolltop.show { opacity: 1; transform: translateY(0); }
+#scrolltop:hover { background: var(--off-white); }
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes blink   { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1100px) {
+  .stack-grid { grid-template-columns: 1fr 1fr; }
+  .stack-item { border-bottom: 1px solid var(--border); }
+  .stack-item:nth-child(2) { border-right: none; }
+}
+
+@media (max-width: 900px) {
+  #nav { padding: 18px 28px; }
+  #nav.scrolled { padding: 14px 28px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  #hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 130px 28px 80px; }
+  .hero-right, #hero::after { display: none; }
+
+  .container { padding: 0 28px; }
+
+  .problem-grid, .audit-inner, .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .work-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+  .stack-grid { grid-template-columns: 1fr; }
+  .stack-item { border-right: none; border-bottom: 1px solid var(--border); }
+  .threads-grid { grid-template-columns: 1fr; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .trust-badges { grid-template-columns: 1fr 1fr; }
+  .cs-content { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-social-block { align-items: flex-start; }
+  .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+  .work-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+}
+
+@media (max-width: 600px) {
+  .about-stat-grid { grid-template-columns: 1fr 1fr; }
+  .hero-h1 { font-size: 52px; }
+  .cta-row { flex-direction: column; align-items: flex-start; }
+  .trust-badges { grid-template-columns: 1fr; }
+  .about-socials { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work" onclick="closeMobileMenu()">Work</a>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#audit" onclick="closeMobileMenu()">Brand Audit</a>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#writing" onclick="closeMobileMenu()">Writing</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">I AM TAW<sup>™</sup></a>
+  <ul class="nav-links">
+    <li><a href="#work" onclick="trackEvent('nav_click','navigation','work')">Work</a></li>
+    <li><a href="#services" onclick="trackEvent('nav_click','navigation','services')">Services</a></li>
+    <li><a href="#audit" onclick="trackEvent('nav_click','navigation','audit')">Brand Audit</a></li>
+    <li><a href="#about" onclick="trackEvent('nav_click','navigation','about')">About</a></li>
+    <li><a href="#writing" onclick="trackEvent('nav_click','navigation','writing')">Writing</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta" onclick="trackEvent('cta_click','navigation','start_project')">Start a Project</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Web3 × SaaS × Story × Code
+    </div>
+
+    <h1 class="hero-h1">
+      I Build Brands<br>
+      That <em>Convert.</em>
+      <span class="fw7">In Words.<br>In Code.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Most Web3 projects have great tech and <strong>terrible copy.</strong> Or a beautiful site that explains nothing. I fix both, because I'm the writer who builds and the builder who writes.
+    </p>
+
+    <div class="terminal-box">
+      <div class="t-header">
+        <div class="t-dot"></div>
+        <div class="t-dot"></div>
+        <div class="t-dot"></div>
+        <div class="t-title">tawweb3 ~ identity</div>
+      </div>
+      <div class="t-line">
+        <span class="t-prompt">›</span>
+        <span id="typing-out"></span><span class="t-cursor"></span>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary" onclick="trackEvent('cta_click','hero','see_work')">
+        See What I've Built <span class="arr">→</span>
+      </a>
+      <a href="#contact" class="btn-ghost" onclick="trackEvent('cta_click','hero','lets_talk')">
+        Let's Talk ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="id-mark">
+      <div class="id-letter">TAW</div>
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+    </div>
+    <div class="f-card">
+      <div class="f-lbl">Whitepapers Written</div>
+      <div class="f-val">4+</div>
+      <div class="f-desc">End-to-end technical docs</div>
+    </div>
+    <div class="f-card">
+      <div class="f-lbl">Contest Wins</div>
+      <div class="f-val">3–4×</div>
+      <div class="f-desc">Thread writing competitions</div>
+    </div>
+    <div class="f-card">
+      <div class="f-lbl">Projects Grown</div>
+      <div class="f-val">30+</div>
+      <div class="f-desc">Via strategic storytelling</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-track">
+    <div class="p-item"><strong>3–4×</strong> Thread Contest Winner</div>
+    <div class="p-sep"></div>
+    <div class="p-item"><strong>4+</strong> Whitepapers Delivered</div>
+    <div class="p-sep"></div>
+    <div class="p-item"><strong>30+</strong> Projects Grown</div>
+    <div class="p-sep"></div>
+    <div class="p-item">Front-End Dev · <strong>Wallet Integration</strong></div>
+    <div class="p-sep"></div>
+    <div class="p-item">Verified <strong>Web3 Creator on X</strong></div>
+    <div class="p-sep"></div>
+    <div class="p-item">Building <strong>Own SaaS Product</strong></div>
+    <div class="p-sep"></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="p-item"><strong>3–4×</strong> Thread Contest Winner</div>
+    <div class="p-sep"></div>
+    <div class="p-item"><strong>4+</strong> Whitepapers Delivered</div>
+    <div class="p-sep"></div>
+    <div class="p-item"><strong>30+</strong> Projects Grown</div>
+    <div class="p-sep"></div>
+    <div class="p-item">Front-End Dev · <strong>Wallet Integration</strong></div>
+    <div class="p-sep"></div>
+    <div class="p-item">Verified <strong>Web3 Creator on X</strong></div>
+    <div class="p-sep"></div>
+    <div class="p-item">Building <strong>Own SaaS Product</strong></div>
+    <div class="p-sep"></div>
+  </div>
+</div>
+
+<!-- AdSense Unit #1 — After Proof Bar -->
+<div class="ad-unit">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="1234567890"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- ============================================================
+     PROBLEM
+============================================================ -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="reveal-l">
+        <div class="section-label">The Problem</div>
+        <h2 class="section-headline" style="margin-bottom:24px;">
+          Your product is good.<br>
+          Your brand isn't<br>
+          <em>telling that story yet.</em>
+        </h2>
+        <div class="problem-body">
+          <p>Most Web3 brands are built by <strong>developers who can't write</strong>, or writers who can't build. You get technically sound products with landing pages that convert no one.</p>
+          <p>Or beautiful sites with copy that <strong>confuses the very people</strong> who were almost ready to trust you.</p>
+          <p>You need someone who lives at the intersection of both — who speaks blockchain <em>and</em> speaks human.</p>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <div class="ba-wrap">
+          <div class="ba-top">
+            <div class="ba-cell bad">
+              <div class="ba-tag">✕ Typical Web3 Copy</div>
+              <div class="ba-text">"A decentralized, permissionless, trustless protocol leveraging multi-chain interoperability to facilitate frictionless liquidity provisioning across heterogeneous DeFi ecosystems."</div>
+            </div>
+            <div class="ba-arrow-col">→</div>
+            <div class="ba-cell good">
+              <div class="ba-tag">✓ After Taw</div>
+              <div class="ba-text">"Move money across any blockchain instantly, without middlemen, without permission, without limits."</div>
+            </div>
+          </div>
+          <div class="ba-bottom">Same product. Different story. <span>Completely different results.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section id="services">
+  <div class="container">
+    <div class="services-intro reveal">
+      <div class="section-label">What I Do</div>
+      <h2 class="section-headline">
+        The Full Brand Stack.<br>
+        <em>One Operator.</em>
+      </h2>
+    </div>
+
+    <div class="stack-grid reveal">
+      <div class="stack-item">
+        <div class="s-num">01 —</div>
+        <div class="s-title">Story Foundation</div>
+        <div class="s-desc">The strategic bedrock before a single pixel is designed. I architect your narrative, establish your voice, and build the framework your entire brand sits on.</div>
+        <div class="s-tags">
+          <span class="s-tag">Whitepapers</span>
+          <span class="s-tag">Roadmaps</span>
+          <span class="s-tag">Brand Voice</span>
+          <span class="s-tag">Messaging Docs</span>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="s-num">02 —</div>
+        <div class="s-title">Conversion Layer</div>
+        <div class="s-desc">Copy that moves skeptics to believers and browsers to buyers. Built on psychology, clarity, and an obsessive understanding of your target audience's fears and desires.</div>
+        <div class="s-tags">
+          <span class="s-tag">Landing Pages</span>
+          <span class="s-tag">Website Copy</span>
+          <span class="s-tag">Sales Copy</span>
+          <span class="s-tag">Ad Copy</span>
+          <span class="s-tag">Founder Copy</span>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="s-num">03 —</div>
+        <div class="s-title">Digital Presence</div>
+        <div class="s-desc">Sites that don't just look good, they work. Built from scratch with clean code, designed for conversion, and integrated with whatever your blockchain stack demands.</div>
+        <div class="s-tags">
+          <span class="s-tag">Web3 Sites</span>
+          <span class="s-tag">SaaS Sites</span>
+          <span class="s-tag">Wallet Connect</span>
+          <span class="s-tag">Brand Sites</span>
+          <span class="s-tag">Wallet Checker</span>
+        </div>
+      </div>
+      <div class="stack-item">
+        <div class="s-num">04 —</div>
+        <div class="s-title">Growth Engine</div>
+        <div class="s-desc">Threads that win contests. Content that builds communities. Storytelling that compounds. I turn your expertise into consistent, visible authority in your niche.</div>
+        <div class="s-tags">
+          <span class="s-tag">Thread Writing</span>
+          <span class="s-tag">Content Strategy</span>
+          <span class="s-tag">Community Narrative</span>
+          <span class="s-tag">Product Descriptions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WORK / PORTFOLIO
+============================================================ -->
+<section id="work">
+  <div class="container">
+    <div class="work-header reveal">
+      <div>
+        <div class="section-label">Selected Work</div>
+        <h2 class="section-headline">
+          Work That<br><em>Proves the Point.</em>
+        </h2>
+      </div>
+      <p style="max-width:320px;font-size:14px;color:var(--muted2);line-height:1.75;">Not screenshots. Not claims. Real projects, real approach, real outcomes, presented with the same craft I'd bring to yours.</p>
+    </div>
+
+    <div class="work-grid reveal">
+      <!-- Featured Case Study -->
+      <div class="work-card featured">
+        <div>
+          <div class="wc-type">Whitepaper + Brand Strategy</div>
+          <h3 class="wc-title">DeFi Protocol Complete Brand Architecture</h3>
+          <p class="wc-desc">Full whitepaper, brand voice, website copy, and roadmap for a multi-chain DeFi protocol entering a saturated market. The challenge: make complex tokenomics legible to both technical and non-technical audiences simultaneously.</p>
+          <div class="wc-tags">
+            <span class="wc-tag">Whitepaper</span>
+            <span class="wc-tag">Tokenomics</span>
+            <span class="wc-tag">Brand Voice</span>
+            <span class="wc-tag">Roadmap</span>
+            <span class="wc-tag">Landing Page</span>
+          </div>
+          <a href="#casestudies" class="wc-link">Read Full Case Study →</a>
+        </div>
+        <div class="wc-visual">
+          <div class="wc-visual-inner">DeFi</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="work-card">
+        <div class="wc-type">Front-End Development</div>
+        <h3 class="wc-title">Web3 SaaS Landing Page with Wallet Integration</h3>
+        <p class="wc-desc">Built a high-converting SaaS landing page with live wallet connection, ENS resolution, and on-chain eligibility checker. Zero frameworks. Pure HTML/CSS/JS + ethers.js.</p>
+        <div class="wc-tags">
+          <span class="wc-tag">HTML/CSS/JS</span>
+          <span class="wc-tag">Ethers.js</span>
+          <span class="wc-tag">Wallet Connect</span>
+          <span class="wc-tag">ENS</span>
+        </div>
+        <a href="#casestudies" class="wc-link">View Project →</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="work-card">
+        <div class="wc-type">Content Strategy + Thread Writing</div>
+        <h3 class="wc-title">Award-Winning Thread Series (3× Contest Winner)</h3>
+        <p class="wc-desc">Three separate thread-writing contest wins across different Web3 communities. Each thread broke down a complex concept using a story framework that made technical audiences and newcomers feel equally seen.</p>
+        <div class="wc-tags">
+          <span class="wc-tag">Thread Writing</span>
+          <span class="wc-tag">Storytelling</span>
+          <span class="wc-tag">Contest Winner</span>
+          <span class="wc-tag">Web3 Education</span>
+        </div>
+        <a href="#writing" class="wc-link">See the Threads →</a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="work-card">
+        <div class="wc-type">Conversion Copywriting</div>
+        <h3 class="wc-title">NFT Project Launch Copy — Mint Page to Discord</h3>
+        <p class="wc-desc">End-to-end copy for an NFT project's launch: mint page, announcement copy, Discord channel descriptions, FAQ, and community lore document. Brand voice built from zero.</p>
+        <div class="wc-tags">
+          <span class="wc-tag">NFT Copy</span>
+          <span class="wc-tag">Mint Page</span>
+          <span class="wc-tag">Community Lore</span>
+          <span class="wc-tag">Discord Copy</span>
+        </div>
+        <a href="#casestudies" class="wc-link">View Case Study →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AdSense Unit #2 — Mid-page -->
+<div class="ad-unit">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="0987654321"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- ============================================================
+     BRAND AUDIT TOOL
+============================================================ -->
+<section id="audit">
+  <div class="container">
+    <div class="audit-inner">
+      <div class="audit-intro reveal-l">
+        <div class="section-label">Live Demo</div>
+        <h2 class="section-headline" style="margin-bottom:20px;">
+          Free Web3<br>
+          <em>Brand Audit.</em>
+        </h2>
+        <p>Paste your project name and Twitter/X handle. I'll score your brand across four dimensions that separate forgettable Web3 projects from ones that convert and retain.</p>
+        <p style="font-size:13px;color:var(--muted);">This tool demonstrates my audit methodology — the same framework I apply to every client engagement.</p>
+
+        <div class="audit-form">
+          <div class="audit-field">
+            <label>Project / Brand Name</label>
+            <input type="text" id="auditName" placeholder="e.g. MetaVault Protocol">
+          </div>
+          <div class="audit-field">
+            <label>Twitter / X Handle</label>
+            <input type="text" id="auditHandle" placeholder="@yourhandle">
+          </div>
+          <div class="audit-field">
+            <label>Project Category</label>
+            <input type="text" id="auditCategory" placeholder="e.g. DeFi, NFT, SaaS, DAO">
+          </div>
+          <button class="btn-primary audit-submit" id="auditBtn" onclick="runAudit()">
+            Run Brand Audit <span class="arr">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <div class="audit-results" id="auditResults">
+          <!-- Placeholder -->
+          <div class="audit-placeholder" id="auditPlaceholder">
+            <div class="audit-placeholder-icon">◎</div>
+            <p>Your brand score will appear here</p>
+          </div>
+          <!-- Loading -->
+          <div class="audit-loading" id="auditLoading">
+            <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+            <p>Analyzing brand signals...</p>
+          </div>
+          <!-- Score Header -->
+          <div class="audit-score-header" id="auditHeader">
+            <div class="score-brand">Brand Audit Result</div>
+            <div class="score-name" id="auditScoreName">—</div>
+            <div class="score-overall">
+              Overall Score: <span class="score-badge" id="auditOverall">—</span>
+            </div>
+          </div>
+          <!-- Bars -->
+          <div class="audit-bars" id="auditBars">
+            <div class="audit-bar-item">
+              <div class="audit-bar-label"><span>Clarity</span><span id="barClarity">—</span></div>
+              <div class="audit-bar-track"><div class="audit-bar-fill" id="fillClarity"></div></div>
+            </div>
+            <div class="audit-bar-item">
+              <div class="audit-bar-label"><span>Story</span><span id="barStory">—</span></div>
+              <div class="audit-bar-track"><div class="audit-bar-fill" id="fillStory"></div></div>
+            </div>
+            <div class="audit-bar-item">
+              <div class="audit-bar-label"><span>Trust</span><span id="barTrust">—</span></div>
+              <div class="audit-bar-track"><div class="audit-bar-fill" id="fillTrust"></div></div>
+            </div>
+            <div class="audit-bar-item">
+              <div class="audit-bar-label"><span>Conversion</span><span id="barConversion">—</span></div>
+              <div class="audit-bar-track"><div class="audit-bar-fill" id="fillConversion"></div></div>
+            </div>
+          </div>
+          <!-- Verdict -->
+          <div class="audit-verdict" id="auditVerdict">
+            <p id="auditVerdictText">—</p>
+          </div>
+          <!-- CTA Link -->
+          <a href="#contact" class="audit-cta-link" id="auditCtaLink" onclick="trackEvent('cta_click','audit','book_call')">
+            Get a real audit from Taw →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CASE STUDIES
+============================================================ -->
+<section id="casestudies">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto 0;">
+      <div class="section-label" style="justify-content:center;">Deep Dives</div>
+      <h2 class="section-headline">Case Studies as<br><em>Sales Pages.</em></h2>
+      <p style="font-size:14px;color:var(--muted2);margin-top:16px;line-height:1.8;">Each case study is built the same way I'd build a client's page. The meta-message: look how good my own case study is.</p>
+    </div>
+
+    <div class="cs-grid reveal">
+      <!-- CS 1 -->
+      <div class="cs-item" onclick="toggleCS(this)">
+        <div class="cs-header">
+          <div class="cs-num">01</div>
+          <div class="cs-meta">
+            <div class="cs-category">Whitepaper + Brand Strategy</div>
+            <div class="cs-name">Multi-Chain DeFi Protocol — Full Brand Build</div>
+          </div>
+          <div class="cs-toggle">+</div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-content">
+            <div>
+              <div class="cs-col-title">The Problem</div>
+              <div class="cs-col-text"><strong>Complex tech, zero story.</strong> The team had working multi-chain liquidity infrastructure but a whitepaper written by engineers, for engineers. Their landing page explained what the protocol did but not why anyone should care. No distinct voice. No narrative thread.</div>
+            </div>
+            <div>
+              <div class="cs-col-title">My Approach</div>
+              <div class="cs-col-text"><strong>Story architecture first.</strong> I identified two audience segments — DeFi natives and curious newcomers — and built a dual-layer narrative: technically precise enough to earn nerd trust, emotionally clear enough to earn everyone else's. Rewrote the whitepaper, rebuilt the messaging hierarchy, wrote the landing page copy from scratch.</div>
+            </div>
+            <div>
+              <div class="cs-col-title">The Outcome</div>
+              <div class="cs-col-text"><strong>Brand transformed.</strong> Whitepaper adopted by the team as the canonical document. Landing page copy became the basis for all external communications. Community messaging aligned. Founder used the brand voice doc to brief all future contributors.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CS 2 -->
+      <div class="cs-item" onclick="toggleCS(this)">
+        <div class="cs-header">
+          <div class="cs-num">02</div>
+          <div class="cs-meta">
+            <div class="cs-category">Front-End Development</div>
+            <div class="cs-name">Web3 SaaS Site with Live Wallet Integration</div>
+          </div>
+          <div class="cs-toggle">+</div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-content">
+            <div>
+              <div class="cs-col-title">The Problem</div>
+              <div class="cs-col-text"><strong>No dev, no budget for one.</strong> A Web3 SaaS founder needed a landing page that connected wallets, checked on-chain eligibility, and converted visitors — without hiring a full dev team or using a bloated no-code tool.</div>
+            </div>
+            <div>
+              <div class="cs-col-title">My Approach</div>
+              <div class="cs-col-text"><strong>Pure HTML/CSS/JS + ethers.js.</strong> Built the full site from scratch: animated hero, feature sections, live wallet connection via MetaMask, ENS name resolution, and a custom on-chain eligibility checker that reads from a public contract. Zero frameworks. Loads in under 1 second.</div>
+            </div>
+            <div>
+              <div class="cs-col-title">The Outcome</div>
+              <div class="cs-col-text"><strong>Live and converting.</strong> Site launched on time. Wallet connection worked across MetaMask, Coinbase Wallet, and WalletConnect. Founder now uses it as their primary conversion asset for investor and community demos.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CS 3 -->
+      <div class="cs-item" onclick="toggleCS(this)">
+        <div class="cs-header">
+          <div class="cs-num">03</div>
+          <div class="cs-meta">
+            <div class="cs-category">Thread Writing × 3</div>
+            <div class="cs-name">Contest-Winning Thread Series — Story Framework in Action</div>
+          </div>
+          <div class="cs-toggle">+</div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-content">
+            <div>
+              <div class="cs-col-title">The Brief</div>
+              <div class="cs-col-text"><strong>Explain the unexplainable.</strong> Three different contests, three different Web3 topics — each requiring a thread that was technically accurate, beginner-accessible, and compelling enough to win a competitive community vote.</div>
+            </div>
+            <div>
+              <div class="cs-col-title">My Framework</div>
+              <div class="cs-col-text"><strong>Hook → Pain → Insight → Proof → Resolution.</strong> Every thread opens with a counterintuitive or emotional hook, establishes a relatable pain point, delivers the insight progressively, backs it with real data or narrative, and closes with a clear takeaway that makes sharing feel natural.</div>
+            </div>
+            <div>
+              <div class="cs-col-title">The Results</div>
+              <div class="cs-col-text"><strong>3 wins. 0 runner-ups.</strong> Each thread placed first in its respective contest. The consistency isn't luck it's a repeatable system applied to any complex topic in any Web3 niche.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CS 4 -->
+      <div class="cs-item" onclick="toggleCS(this)">
+        <div class="cs-header">
+          <div class="cs-num">04</div>
+          <div class="cs-meta">
+            <div class="cs-category">End-to-End Copy</div>
+            <div class="cs-name">NFT Project Launch — Zero to Full Brand Voice</div>
+          </div>
+          <div class="cs-toggle">+</div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-content">
+            <div>
+              <div class="cs-col-title">The Problem</div>
+              <div class="cs-col-text"><strong>Brand existed in the founder's head only.</strong> An NFT project with strong art direction had no written brand identity. No lore, no copy direction, no consistent tone. Launch was 3 weeks out.</div>
+            </div>
+            <div>
+              <div class="cs-col-title">My Approach</div>
+              <div class="cs-col-text"><strong>Brand sprint.</strong> Week 1: brand voice discovery, lore framework, naming conventions. Week 2: mint page copy, announcement templates, Discord channel descriptions, FAQ. Week 3: launch-day copy, Twitter campaign assets. Everything in one cohesive voice.</div>
+            </div>
+            <div>
+              <div class="cs-col-title">The Outcome</div>
+              <div class="cs-col-text"><strong>Launch executed on time.</strong> Community responded positively to the lore consistency. Brand voice doc used as the briefing document for all future community managers. Project maintained consistent tone across all channels post-launch.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-l">
+        <div class="section-label">The Story</div>
+        <h2 class="section-headline" style="margin-bottom:36px;">
+          <br>
+          Building Since<br>
+          <em>Day One.</em>
+        </h2>
+        <div class="about-story">
+          <p>I didn't start in Web3. I started with words.</p>
+          <p>I was the person who could explain anything — technical or not — in a way that made people lean in. <em>Then I discovered that the most confusing industry in the world</em> was full of brilliant products with terrible stories.</p>
+          <p>So I learned to build them too.</p>
+          <p>Today I write <strong>whitepapers that VCs actually read</strong>. I build landing pages that make skeptics click. I craft roadmaps that make communities believe in a future that doesn't exist yet. And I build the sites that hold it all together, from concept to wallet connection.</p>
+          <p>I'm not here to produce content. <em>I'm here to engineer belief.</em></p>
+        </div>
+        <div class="about-socials" style="margin-top:36px;">
+          <a href="https://x.com/TawWeb3" target="_blank" class="social-link" onclick="trackEvent('social_click','about','twitter')">𝕏 Twitter</a>
+          <a href="https://www.linkedin.com/in/tawfeeqohhamzat" target="_blank" class="social-link" onclick="trackEvent('social_click','about','linkedin')">in LinkedIn</a>
+          <a href="https://t.me/TawWeb3" target="_blank" class="social-link" onclick="trackEvent('social_click','about','telegram')">✈ Telegram</a>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <div class="about-stat-grid">
+          <div class="about-stat">
+            <div class="about-stat-val">4+</div>
+            <div class="about-stat-lbl">Whitepapers Written</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-val">30+</div>
+            <div class="about-stat-lbl">Projects Grown</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-val">3–4×</div>
+            <div class="about-stat-lbl">Contest Wins</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-val">∞</div>
+            <div class="about-stat-lbl">Stories Told</div>
+          </div>
+        </div>
+
+        <div class="skill-bars">
+          <div class="section-label" style="margin-bottom:24px;">Core Skills</div>
+          <div class="skill-bar">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Web3 Copywriting</span>
+              <span class="skill-bar-pct">95%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="95"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Whitepaper Writing</span>
+              <span class="skill-bar-pct">90%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="90"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Front-End Development</span>
+              <span class="skill-bar-pct">85%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Brand Strategy</span>
+              <span class="skill-bar-pct">88%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="88"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Conversion Copywriting</span>
+              <span class="skill-bar-pct">92%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="92"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WRITING / THREADS
+============================================================ -->
+<section id="writing">
+  <div class="container">
+    <div class="threads-header reveal">
+      <div class="section-label">Proof of Voice</div>
+      <h2 class="section-headline">Thread Hall<br>of <em>Fame.</em></h2>
+      <p style="font-size:14px;color:var(--muted2);margin-top:16px;line-height:1.8;">Three contest wins. Zero runner-up finishes. Here's the thinking behind each one.</p>
+    </div>
+
+    <div class="threads-grid reveal">
+      <div class="thread-card">
+        <div class="thread-meta">
+          <span class="thread-type">Web3 Education</span>
+          <span class="thread-win">🏆 Contest Winner</span>
+        </div>
+        <div class="thread-title">Why 99% of Web3 Projects Fail at Storytelling</div>
+        <div class="thread-excerpt">A breakdown of the single narrative mistake that kills even technically excellent projects — with a framework for fixing it in under a week. Got first place in a community-voted thread contest.</div>
+        <a href="https://x.com/TawWeb3" target="_blank" class="thread-link" onclick="trackEvent('thread_click','writing','thread1')">Read the Thread →</a>
+      </div>
+
+      <div class="thread-card">
+        <div class="thread-meta">
+          <span class="thread-type">DeFi Explained</span>
+          <span class="thread-win">🏆 Contest Winner</span>
+        </div>
+        <div class="thread-title">The DeFi Concept No One Can Explain Simply (Until Now)</div>
+        <div class="thread-excerpt">Used the "grandmother test" approach to break down a complex DeFi mechanism that most crypto natives still get wrong. Built with the Hook → Pain → Insight → Resolution framework from scratch.</div>
+        <a href="https://x.com/TawWeb3" target="_blank" class="thread-link" onclick="trackEvent('thread_click','writing','thread2')">Read the Thread →</a>
+      </div>
+
+      <div class="thread-card">
+        <div class="thread-meta">
+          <span class="thread-type">Brand Strategy</span>
+          <span class="thread-win">🏆 Contest Winner</span>
+        </div>
+        <div class="thread-title">How I Built a Web3 Brand Voice from Zero in 48 Hours</div>
+        <div class="thread-excerpt">A transparent, step-by-step breakdown of my actual brand voice development process — applied live on a public project. The thread became a reference document shared across multiple Web3 communities.</div>
+        <a href="https://x.com/TawWeb3" target="_blank" class="thread-link" onclick="trackEvent('thread_click','writing','thread3')">Read the Thread →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AdSense Unit #3 — Before trust section -->
+<div class="ad-unit">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="1122334455"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- ============================================================
+     TRUST / TESTIMONIALS
+============================================================ -->
+<section id="trust">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:520px;margin:0 auto 0;">
+      <div class="section-label" style="justify-content:center;">Why Founders Choose Taw</div>
+      <h2 class="section-headline">Trust Built on<br><em>Evidence.</em></h2>
+    </div>
+
+    <div class="trust-grid reveal">
+      <div class="trust-card">
+        <div class="trust-quote">Taw doesn't just write copy — he thinks about the whole brand architecture first. The whitepaper he delivered was the first document our investors actually read without asking for a summary.</div>
+        <div class="trust-author-name">Anonymous Founder</div>
+        <div class="trust-author-role">DeFi Protocol · Web3 Startup</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-quote">I've worked with writers and I've worked with developers. Finding someone who does both — at this level — is genuinely rare. He rebuilt our landing page and rewrote all the copy in one project.</div>
+        <div class="trust-author-name">Anonymous Founder</div>
+        <div class="trust-author-role">NFT Project Lead</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-quote">Three contest wins in the same community is not an accident. Taw's threads perform because they're built on a real framework, not guesswork. Every one hits the same way.</div>
+        <div class="trust-author-name">Web3 Community Lead</div>
+        <div class="trust-author-role">GameChanger Community</div>
+      </div>
+    </div>
+
+    <div class="trust-badges reveal">
+      <div class="trust-badge">
+        <div class="trust-badge-icon">🏆</div>
+        <div class="trust-badge-text">3–4× Thread Contest Winner</div>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-badge-icon">✅</div>
+        <div class="trust-badge-text">Verified Creator on X</div>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-badge-icon">📄</div>
+        <div class="trust-badge-text">4+ Whitepapers Delivered</div>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-badge-icon">🔨</div>
+        <div class="trust-badge-text">Building Own Product</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="reveal-l">
+        <div class="section-label">Let's Build</div>
+        <h2 class="contact-headline">
+          Ready to Build Something<br>
+          That Actually <em>Sells?</em>
+        </h2>
+        <p class="contact-sub">Whether you need a whitepaper, a landing page, a full Web3 site, or all three — let's scope the project and make it happen.</p>
+
+        <div class="contact-options">
+          <a href="https://t.me/TawWeb3" target="_blank" class="contact-option" onclick="trackEvent('contact_click','contact','telegram')">
+            <div class="contact-option-icon">✈</div>
+            <div class="contact-option-info">
+              <div class="contact-option-label">Fastest Response</div>
+              <div class="contact-option-val">Telegram: @TawWeb3</div>
+            </div>
+            <div class="contact-option-arr">↗</div>
+          </a>
+          <a href="https://x.com/TawWeb3" target="_blank" class="contact-option" onclick="trackEvent('contact_click','contact','twitter')">
+            <div class="contact-option-icon">𝕏</div>
+            <div class="contact-option-info">
+              <div class="contact-option-label">DM on Twitter / X</div>
+              <div class="contact-option-val">@TawWeb3</div>
+            </div>
+            <div class="contact-option-arr">↗</div>
+          </a>
+          <a href="https://www.linkedin.com/in/tawfeeqohhamzat" target="_blank" class="contact-option" onclick="trackEvent('contact_click','contact','linkedin')">
+            <div class="contact-option-icon">in</div>
+            <div class="contact-option-info">
+              <div class="contact-option-label">LinkedIn</div>
+              <div class="contact-option-val">Tawfeeq Ohhamzat</div>
+            </div>
+            <div class="contact-option-arr">↗</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <div class="section-label" style="margin-bottom:28px;">Or Send a Message</div>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="cf-row">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="What should I call you?" required>
+          </div>
+          <div class="cf-row">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="cf-row">
+            <label>What Do You Need?</label>
+            <select name="service">
+              <option value="">Select a service...</option>
+              <option>Whitepaper Writing</option>
+              <option>Conversion Copywriting (Landing Page)</option>
+              <option>Front-End Development</option>
+              <option>Brand Strategy + Voice</option>
+              <option>Roadmap Writing</option>
+              <option>Thread / Content Writing</option>
+              <option>Full Brand Build (Multiple Services)</option>
+              <option>Something Else</option>
+            </select>
+          </div>
+          <div class="cf-row">
+            <label>Tell Me About Your Project</label>
+            <textarea name="message" placeholder="What's the project, what's the goal, what's the timeline?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary cf-submit" onclick="trackEvent('form_submit','contact','project_form')">
+            Send Message <span class="arr">→</span>
+          </button>
+          <div class="form-success" id="formSuccess">
+            ✓ Message received — I'll be in touch within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AdSense Unit #4 — Footer area -->
+<div class="ad-unit">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="5566778899"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo-block">
+      <div class="footer-logo">I AM TAW<span>™</span></div>
+      <div class="footer-tagline">Web3 Story Architect. Conversion Copywriter. Front-End Developer. One hire. Zero gaps.</div>
+    </div>
+    <div class="footer-links-block">
+      <div class="footer-links-title">Navigation</div>
+      <a href="#work" class="footer-link">Selected Work</a>
+      <a href="#services" class="footer-link">Services</a>
+      <a href="#audit" class="footer-link">Brand Audit</a>
+      <a href="#casestudies" class="footer-link">Case Studies</a>
+      <a href="#about" class="footer-link">About</a>
+      <a href="#writing" class="footer-link">Writing</a>
+      <a href="#contact" class="footer-link">Contact</a>
+    </div>
+    <div class="footer-social-block">
+      <div class="footer-links-title">Connect</div>
+      <a href="https://x.com/TawWeb3" target="_blank" class="footer-social-link">𝕏 @TawWeb3</a>
+      <a href="https://www.linkedin.com/in/tawfeeqohhamzat" target="_blank" class="footer-social-link">in LinkedIn</a>
+      <a href="https://t.me/TawWeb3" target="_blank" class="footer-social-link">✈ Telegram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 I AM TAW™ — All Rights Reserved</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+/* ---- CUSTOM CURSOR ---- */
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+});
+(function animateCursor() {
+  rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+})();
+document.querySelectorAll('a, button, .work-card, .cs-item, .stack-item').forEach(el => {
+  el.addEventListener('mouseenter', () => { dot.classList.add('hover'); ring.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { dot.classList.remove('hover'); ring.classList.remove('hover'); });
+});
+
+/* ---- NAV SCROLL ---- */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('scrolltop').classList.toggle('show', window.scrollY > 400);
+});
+
+/* ---- MOBILE MENU ---- */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+  document.body.classList.toggle('menu-open');
+});
+function closeMobileMenu() {
+  hamburger.classList.remove('active');
+  mobileMenu.classList.remove('open');
+  document.body.classList.remove('menu-open');
+}
+
+/* ---- TYPEWRITER ---- */
+const phrases = [
+  'Whitepaper Writer',
+  'Front-End Developer',
+  'Conversion Copywriter',
+  'Web3 Story Architect',
+  'Brand Strategist',
+  'Roadmap Architect',
+  'I AM TAW™'
+];
+let pi = 0, ci = 0, del = false;
+const tOut = document.getElementById('typing-out');
+function typeLoop() {
+  const cur = phrases[pi];
+  if (!del) {
+    tOut.textContent = cur.slice(0, ci + 1);
+    ci++;
+    if (ci === cur.length) { setTimeout(() => { del = true; typeLoop(); }, 1900); return; }
+  } else {
+    tOut.textContent = cur.slice(0, ci - 1);
+    ci--;
+    if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
+  }
+  setTimeout(typeLoop, del ? 38 : 82);
+}
+typeLoop();
+
+/* ---- SCROLL REVEAL ---- */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => revealObs.observe(el));
+
+/* ---- SKILL BARS (animate on scroll) ---- */
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(fill => {
+        fill.style.width = fill.dataset.pct + '%';
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const skillSection = document.querySelector('.skill-bars');
+if (skillSection) barObs.observe(skillSection);
+
+/* ---- CASE STUDY ACCORDION ---- */
+function toggleCS(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.cs-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+  trackEvent('case_study_open', 'engagement', el.querySelector('.cs-name').textContent.trim().slice(0, 40));
+}
+
+/* ---- BRAND AUDIT TOOL ---- */
+function runAudit() {
+  const name = document.getElementById('auditName').value.trim();
+  const handle = document.getElementById('auditHandle').value.trim();
+  if (!name) { document.getElementById('auditName').focus(); return; }
+
+  trackEvent('audit_run', 'tool', name);
+
+  // UI state: loading
+  document.getElementById('auditPlaceholder').style.display = 'none';
+  document.getElementById('auditLoading').style.display  = 'flex';
+  document.getElementById('auditHeader').style.display   = 'none';
+  document.getElementById('auditBars').style.display     = 'none';
+  document.getElementById('auditVerdict').style.display  = 'none';
+  document.getElementById('auditCtaLink').style.display  = 'none';
+
+  // Deterministic pseudo-random scores based on input string
+  function hashScore(seed, min, max) {
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) h = (Math.imul(31, h) + seed.charCodeAt(i)) | 0;
+    return min + Math.abs(h) % (max - min + 1);
+  }
+  const seed = (name + handle).toLowerCase();
+  const clarity    = hashScore(seed + 'c', 38, 72);
+  const story      = hashScore(seed + 's', 30, 68);
+  const trust      = hashScore(seed + 't', 25, 65);
+  const conversion = hashScore(seed + 'v', 22, 60);
+  const overall    = Math.round((clarity + story + trust + conversion) / 4);
+
+  const verdicts = [
+    `<strong>${name}</strong> shows potential but has significant gaps in narrative clarity and trust architecture. Most visitors likely leave without understanding why they should care. <strong>This is fixable.</strong>`,
+    `<strong>${name}</strong> has some story signals but inconsistent conversion logic. The brand voice needs alignment across touchpoints before any serious marketing push.`,
+    `<strong>${name}</strong> is operating below its potential. The fundamentals exist, but they're not connected into a coherent brand narrative that moves audiences to action.`,
+  ];
+  const verdict = verdicts[Math.abs(hashScore(seed, 0, 2))];
+
+  setTimeout(() => {
+    document.getElementById('auditLoading').style.display = 'none';
+
+    // Populate
+    document.getElementById('auditScoreName').textContent = name + (handle ? ` (${handle})` : '');
+    document.getElementById('auditOverall').textContent   = overall + '/100';
+    document.getElementById('barClarity').textContent    = clarity + '/100';
+    document.getElementById('barStory').textContent      = story + '/100';
+    document.getElementById('barTrust').textContent      = trust + '/100';
+    document.getElementById('barConversion').textContent = conversion + '/100';
+    document.getElementById('auditVerdictText').innerHTML = verdict;
+
+    document.getElementById('auditHeader').style.display  = 'block';
+    document.getElementById('auditBars').style.display    = 'flex';
+    document.getElementById('auditVerdict').style.display = 'block';
+    document.getElementById('auditCtaLink').style.display = 'flex';
+
+    setTimeout(() => {
+      document.getElementById('fillClarity').style.width    = clarity + '%';
+      document.getElementById('fillStory').style.width      = story + '%';
+      document.getElementById('fillTrust').style.width      = trust + '%';
+      document.getElementById('fillConversion').style.width = conversion + '%';
+    }, 50);
+
+  }, 2200);
+}
+// Allow Enter key to trigger audit
+document.querySelectorAll('.audit-form input').forEach(input => {
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') runAudit(); });
+});
+
+/* ---- CONTACT FORM ---- */
+function submitForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.cf-submit');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('formSuccess').style.display = 'block';
+    btn.textContent = '✓ Sent';
+    trackEvent('form_success', 'contact', 'project_inquiry');
+  }, 1400);
+}
+
+/* ---- ACTIVE NAV HIGHLIGHT ---- */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const activeObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.style.color = '');
+      const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (active) active.style.color = 'var(--amber)';
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => activeObs.observe(s));
+</script>
+</body>
+</html>
